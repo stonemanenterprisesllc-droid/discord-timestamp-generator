@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discord Timestamp Generator — Local Timezone Codes (Copy &amp; Paste)</title>
+<meta name="description" content="Generate Discord timestamp codes that display in each user's own local timezone. Pick a date and time, copy the code, and paste it straight into Discord. Free, no login.">
+<link rel="canonical" href="https://discordtimestamp.clickabletools.com/">
+<style>
+:root{--accent:#4f46e5;--accent-dark:#3730a3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;color:#1f2937;background:#f8fafc}
+header{background:var(--accent);color:#fff;padding:1rem}
+header .wrap{max-width:760px;margin:0 auto}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.2rem}
+main{max-width:760px;margin:0 auto;padding:1rem}
+h1{font-size:1.5rem;margin:.75rem 0 .25rem}
+.tagline{color:#6b7280;margin-bottom:1rem}
+.tool{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.row{display:flex;gap:.75rem;flex-wrap:wrap;align-items:flex-end;margin-bottom:.75rem}
+.row>div{display:flex;flex-direction:column}
+label{font-weight:600;margin-bottom:.25rem}
+input[type=date],input[type=time]{padding:.5rem;border:2px solid #d1d5db;border-radius:8px;font-size:1rem;font-family:inherit}
+.btn{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:.55rem 1.1rem;font-size:1rem;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--accent-dark)}
+table{width:100%;border-collapse:collapse;margin-top:.5rem}
+th,td{text-align:left;padding:.5rem .4rem;border-bottom:1px solid #eef2ff;vertical-align:middle}
+th{font-size:.8rem;color:#6b7280;text-transform:uppercase;letter-spacing:.03em}
+.fmt{font-size:.8rem;color:#6b7280}
+.preview{font-weight:600}
+code{background:#eef2ff;color:#3730a3;padding:.2rem .45rem;border-radius:6px;font-family:ui-monospace,Consolas,monospace;font-size:.9rem;white-space:nowrap}
+.copybtn{background:#fff;border:1px solid #d1d5db;border-radius:6px;padding:.3rem .6rem;cursor:pointer;font-size:.8rem}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.ad-slot{margin:1rem 0}
+article h2{margin:1.5rem 0 .5rem;font-size:1.2rem}
+article p,article li{margin:.5rem 0}
+article ul{padding-left:1.4rem}
+footer{max-width:760px;margin:2rem auto;padding:1rem;font-size:.85rem;color:#6b7280;border-top:1px solid #e5e7eb}
+footer a{color:#6b7280;margin-right:1rem}
+.tblwrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="./">Discord Timestamp Generator</a></div></header>
+<main>
+<h1>Discord Timestamp Generator</h1>
+<p class="tagline">Pick a moment — get codes that show in everyone's own local time. Copy and paste into Discord.</p>
+
+<div class="tool">
+<div class="row">
+<div><label for="d">Date</label><input type="date" id="d"></div>
+<div><label for="t">Time (your local time)</label><input type="time" id="t"></div>
+<div><button class="btn" id="now">Set to now</button></div>
+</div>
+<div class="tblwrap">
+<table>
+<thead><tr><th>Style</th><th>Preview</th><th>Code</th><th></th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+</div>
+
+<div class="ad-slot" data-ad="top"></div>
+
+<article>
+<h2>What is a Discord timestamp?</h2>
+<p>A Discord timestamp is a special code — like <code>&lt;t:1735689600:F&gt;</code> — that Discord
+turns into a live, readable date and time <strong>in each person's own timezone</strong>. Post
+"the raid starts at 8 PM" as a timestamp and a friend in London and a friend in New York each see
+the correct local time automatically. No more "that's 8 PM <em>my</em> time" confusion.</p>
+<h2>How to use it</h2>
+<ul>
+<li>Pick the <strong>date</strong> and <strong>time</strong> above in your own local time.</li>
+<li>Choose the style you want and click <strong>copy</strong> — for example the relative
+"<em>in 3 hours</em>" format for countdowns, or the long format for events.</li>
+<li>Paste the code straight into a Discord message. It stays a plain code in the box, then renders
+as a nice date the moment you send it.</li>
+</ul>
+<h2>The timestamp styles</h2>
+<ul>
+<li><strong>Short/Long Time</strong> (<code>:t</code> / <code>:T</code>) — clock time, with or without seconds.</li>
+<li><strong>Short/Long Date</strong> (<code>:d</code> / <code>:D</code>) — the calendar date, numeric or spelled out.</li>
+<li><strong>Short/Long Date &amp; Time</strong> (<code>:f</code> / <code>:F</code>) — the everyday event format; long adds the weekday.</li>
+<li><strong>Relative</strong> (<code>:R</code>) — a live countdown/counter like "in 2 days" or "5 minutes ago" that updates on its own.</li>
+</ul>
+<h2>Why it works everywhere</h2>
+<p>The code stores a single Unix timestamp (a plain number of seconds). Every Discord client reads
+that number and formats it for the viewer, so it's always correct no matter where — or when —
+someone reads your message. This tool builds the code in your browser; nothing is sent anywhere.</p>
+</article>
+
+<div class="ad-slot" data-ad="bottom"></div>
+</main>
+
+<footer>
+<p><a href="./">Home</a> <a href="about.html">About</a> <a href="privacy.html">Privacy Policy</a> <a href="terms.html">Terms of Use</a></p>
+<p>&copy; 2026 Discord Timestamp Generator. All rights reserved.</p>
+<p>More free tools:
+<a href="https://tavern.clickabletools.com/">Tavern Name Generator</a>
+<a href="https://dragonborn.clickabletools.com/">Dragonborn Name Generator</a>
+<a href="https://phone.clickabletools.com/">Random Phone Number Generator</a>
+<a href="https://romandate.clickabletools.com/">Roman Numeral Date Converter</a></p>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const STYLES=[
+ {c:'t',label:'Short Time'},
+ {c:'T',label:'Long Time'},
+ {c:'d',label:'Short Date'},
+ {c:'D',label:'Long Date'},
+ {c:'f',label:'Short Date/Time'},
+ {c:'F',label:'Long Date/Time'},
+ {c:'R',label:'Relative'}
+];
+function currentDate(){
+ const dv=$('d').value, tv=$('t').value;
+ if(!dv)return null;
+ const [Y,M,D]=dv.split('-').map(Number);
+ let h=0,mi=0;
+ if(tv){const p=tv.split(':');h=+p[0];mi=+p[1];}
+ return new Date(Y,M-1,D,h,mi,0,0);
+}
+function relative(date){
+ const diff=date.getTime()-Date.now();
+ const rtf=new Intl.RelativeTimeFormat('en',{numeric:'auto'});
+ const s=Math.round(diff/1000), a=Math.abs(s);
+ const U=[[31536000,'year'],[2592000,'month'],[604800,'week'],[86400,'day'],[3600,'hour'],[60,'minute'],[1,'second']];
+ for(const [secs,unit] of U){if(a>=secs||unit==='second'){return rtf.format(Math.round(s/secs),unit);}}
+ return 'now';
+}
+function preview(date,c){
+ const o=(opt)=>date.toLocaleString('en-US',opt);
+ switch(c){
+  case 't':return o({hour:'numeric',minute:'2-digit'});
+  case 'T':return o({hour:'numeric',minute:'2-digit',second:'2-digit'});
+  case 'd':return o({year:'numeric',month:'2-digit',day:'2-digit'});
+  case 'D':return o({year:'numeric',month:'long',day:'numeric'});
+  case 'f':return o({year:'numeric',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'});
+  case 'F':return o({weekday:'long',year:'numeric',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'});
+  case 'R':return relative(date);
+ }
+ return '';
+}
+function render(){
+ const date=currentDate();
+ if(!date||isNaN(date.getTime())){$('rows').innerHTML='<tr><td colspan="4" style="color:#9ca3af">Pick a date to generate codes.</td></tr>';return;}
+ const unix=Math.floor(date.getTime()/1000);
+ $('rows').innerHTML=STYLES.map(s=>{
+  const code='<t:'+unix+':'+s.c+'>';
+  return '<tr><td>'+s.label+' <span class="fmt">:'+s.c+'</span></td>'+
+   '<td class="preview">'+preview(date,s.c)+'</td>'+
+   '<td><code>'+code.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</code></td>'+
+   '<td><button class="copybtn" data-code="'+code+'">copy</button></td></tr>';
+ }).join('');
+ document.querySelectorAll('.copybtn').forEach(b=>b.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(b.dataset.code);}catch(e){}
+  b.textContent='copied!';setTimeout(()=>b.textContent='copy',1200);
+ }));
+}
+function setNow(){
+ const n=new Date();
+ const pad=x=>String(x).padStart(2,'0');
+ $('d').value=n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate());
+ $('t').value=pad(n.getHours())+':'+pad(n.getMinutes());
+ render();
+}
+$('d').addEventListener('change',render);
+$('t').addEventListener('change',render);
+$('now').addEventListener('click',setNow);
+setNow();
+</script>
+</body>
+</html>
